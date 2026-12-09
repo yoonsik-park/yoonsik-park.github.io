@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Check rendered HTML using only the Python standard library.
 
-Usage: python3 scripts/check_site.py [_site] [--baseurl /my-project]
+Usage: python3 scripts/check_site.py [_site] [--baseurl /my-project] [--external-path /clickwise]
 Run after `bundle exec jekyll build`. This checks the built pages, not the source
 templates. It does not make network requests or assess external link uptime.
+Use `--external-path` (repeatable) for separate GitHub Pages project sites hosted
+under the same domain (e.g. `/clickwise`).
 """
 from __future__ import annotations
 
@@ -104,11 +106,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?", default="_site", type=Path)
     parser.add_argument("--baseurl", default="", help='Use the build baseurl, e.g. "/my-project".')
+    parser.add_argument(
+        "--external-path",
+        action="append",
+        default=[],
+        help='Same-host path prefix hosted by a separate site/repo, e.g. "/clickwise" (repeatable).',
+    )
     args = parser.parse_args()
     root = args.output.resolve()
     baseurl = args.baseurl.rstrip("/")
     if baseurl and (not baseurl.startswith("/") or baseurl.startswith("//")):
         parser.error('--baseurl must be empty or a path such as "/my-project"')
+    external_paths: list[str] = []
+    for raw_ext in args.external_path:
+        ext = raw_ext.rstrip("/")
+        if not ext or not ext.startswith("/") or ext.startswith("//"):
+            parser.error('--external-path must be a non-root path such as "/clickwise"')
+        external_paths.append(ext)
     errors: list[str] = []
     pages: dict[Path, Page] = {}
 
@@ -193,6 +207,8 @@ def main() -> int:
                 fail(f"line {line}: unsupported URL scheme in {label}: {value!r}")
                 continue
             path_part = unquote(url.path)
+            if any(path_part == ext or path_part.startswith(ext + "/") for ext in external_paths):
+                continue
             if not path_part:
                 target_path = path
             elif path_part.startswith("/"):

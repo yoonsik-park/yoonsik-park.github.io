@@ -1,6 +1,6 @@
 # 콘텐츠 확인 기록
 
-**확인 기준일: 2026-11-22**
+**최초 확인일: 2026-11-22 / 최근 갱신일: 2026-12-09**
 
 이 문서는 홈페이지 내용을 유지·보수할 때 참고하는 출처 기록입니다. 사용자 제공 홈페이지의 내용과 별도의 공식 자료로 확인한 내용을 구분합니다. 이 문서에 기록했다는 사실이 해당 연구의 채택이나 성과를 새로 인증하는 것은 아닙니다.
 
@@ -19,6 +19,16 @@
 기존 공개 홈페이지는 <https://yoonsik-ai.github.io/>입니다. 홈페이지 내용은 이후 수정될 수 있으므로, 이번 개편의 원본 근거는 사용자가 제공한 ZIP입니다.
 
 ## 공개 논문·Preprint
+
+### ClickWise
+
+- **정식 제목:** ClickWise: From Target Presence to Actionability in GUI Grounding
+- **저자 순서:** Yoonsik Park, Doohyuk Jang, Hyun Ryu, Eunho Yang, Joonhyung Park
+- **상태:** 공개 preprint
+- **arXiv 공개일:** 2026-12-09
+- **확인한 자료:** [arXiv](https://arxiv.org/abs/2612.11116), [공식 프로젝트 페이지](https://yoonsik-park.github.io/clickwise/), [공식 코드](https://github.com/yoonsik-park/clickwise), [데이터셋](https://huggingface.co/datasets/yoonsik-park/clickwise)
+- **요약 범위:** Target presence를 넘어 UI actionability 기준으로 GUI grounding을 평가하고, training-free self-judgment로 missing·blocked·disabled target에 대한 refusal을 개선한다는 내용을 공개 초록·본문에서 확인.
+- **링크 처리:** Paper, Project, Code, Dataset 링크 모두 공개 확인 후 등록. Project 페이지는 별도 저장소(`yoonsik-park/clickwise` `gh-pages`)에서 서빙.
 
 ### GRAFT
 
@@ -40,7 +50,7 @@
 - **요약 범위:** 미세한 이미지 변화에 따른 답변 변화를 줄이기 위해 추론 중 activation을 선택적으로 조정한다는 내용을 공개 자료에서 확인.
 - **링크 처리:** 논문·프로젝트 링크를 제공. 프로젝트 페이지에 코드는 coming soon으로 표시되어 있었으므로 Code 링크는 추가하지 않음. 연결된 데이터셋 주소는 확인 도구에서 접근이 제한되어 링크를 추가하지 않음.
 
-GRAFT와 FlipDir는 확인 기준일에 공개 preprint로 확인되었습니다. 향후 채택 정보가 발표되면 해당 공식 자료에 따라 `category`, `venue`, BibTeX를 갱신하면 됩니다.
+ClickWise, GRAFT와 FlipDir는 공개 preprint로 확인되었습니다. 향후 채택 정보가 발표되면 해당 공식 자료에 따라 `category`, `venue`, BibTeX를 갱신하면 됩니다.
 
 ### BiasEdit
 
@@ -87,7 +97,7 @@ News는 사용자가 제공한 기존 홈페이지의 다음 6개 항목만 유�
 
 ## 프로필 링크와 제외한 정보
 
-- GitHub: <https://github.com/yoonsik-ai>
+- GitHub: <https://github.com/yoonsik-park>
 - LinkedIn: <https://linkedin.com/in/yoonsik-park-7473a838a>
 - Google Scholar와 ORCID는 본인의 정확한 공개 프로필 주소를 독립적으로 확인하지 못해 추가하지 않았습니다.
 - 동명이인의 기계·항공공학, OpenFOAM 관련 논문을 검색 결과에서 발견했으나 이 홈페이지의 연구 이력과 연결하지 않았습니다.

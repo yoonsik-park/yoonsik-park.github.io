@@ -4,6 +4,39 @@
 # venue에는 연도 없이 학회 약칭만 입력합니다. 배지 색상은 publication_settings.yml에서 관리합니다.
 # 링크가 없는 버튼은 만들지 않습니다. 새 논문은 README의 추가 예시를 참고하세요.
 
+- id: clickwise
+  title: "ClickWise: From Target Presence to Actionability in GUI Grounding"
+  year: 2026
+  date: "2026-12-09"
+  category: preprint
+  venue: arXiv
+  authors:
+    - Yoonsik Park
+    - Doohyuk Jang
+    - Hyun Ryu
+    - Eunho Yang
+    - Joonhyung Park
+  summary: Evaluates GUI grounding beyond target presence and uses training-free self-judgment to improve refusal on missing, blocked, or disabled targets.
+  links:
+    - label: Paper
+      url: https://arxiv.org/abs/2612.11116
+    - label: Project
+      url: https://yoonsik-park.github.io/clickwise/
+    - label: Code
+      url: https://github.com/yoonsik-park/clickwise
+    - label: Dataset
+      url: https://huggingface.co/datasets/yoonsik-park/clickwise
+  bibtex: |
+    @misc{park2026clickwise,
+      title = {ClickWise: From Target Presence to Actionability in GUI Grounding},
+      author = {Park, Yoonsik and Jang, Doohyuk and Ryu, Hyun and Yang, Eunho and Park, Joonhyung},
+      year = {2026},
+      eprint = {2612.11116},
+      archivePrefix = {arXiv},
+      url = {https://arxiv.org/abs/2612.11116}
+    }
+  published: true
+
 - id: graft
   title: "Learning Beyond What You Sample: Off-Policy-Aware Cross-Model Trajectory Exchange for RLVR"
   year: 2026
@@ -16,7 +49,7 @@
     - Gyouk Chu
     - Sihwan Park
     - Eunho Yang
-  summary: Enables heterogeneous language models to learn from one another’s reasoning trajectories when their own rollouts fail.
+  summary: Enables heterogeneous language models to learn from one another's reasoning trajectories when their own rollouts fail.
   links:
     - label: Paper
       url: https://arxiv.org/abs/2609.37868
@@ -72,7 +105,7 @@
   authors:
     - Yoonsik Park
     - Sungyong Baik
-  summary: Discovers latent bias groups without group annotations to improve the robustness of CLIP prompt learning.
+  summary: Discovers latent biases without group annotations to improve robustness in CLIP prompt learning.
   links: []
   published: true
 
@@ -88,7 +121,7 @@
     - Yoonsik Park
     - Changmin Lee
     - Sungyong Baik
-  summary: Automatically identifies and edits dataset biases to improve visual classification without bias annotations.
+  summary: Detects and edits biased attributes without explicit annotations to improve fairness in visual classification.
   links:
     - label: Paper
       url: https://arxiv.org/abs/2605.28450
